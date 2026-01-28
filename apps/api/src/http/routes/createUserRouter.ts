@@ -7,6 +7,8 @@ import { prisma } from "../../libs/prisma";
 export async function createUserRoutes(app: FastifyInstance) {
     app.withTypeProvider<ZodTypeProvider>().post('/users', {
         schema: {
+            tags: ['Authentication'],
+            summary: 'Create a new user',
             body: z.object({
                 username: z.string().min(3),
                 email: z.string().email(),

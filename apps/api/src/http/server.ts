@@ -1,5 +1,6 @@
 import { fastify } from 'fastify'
-import { createUserRoutes } from './routes/createUserRoutes'
+import { fastifyJwt } from '@fastify/jwt'
+import { createUserRoutes } from './routes/createUserRouter'
 import fastifySwagger from '@fastify/swagger'
 import {
     jsonSchemaTransform,
@@ -7,7 +8,8 @@ import {
     validatorCompiler,
     ZodTypeProvider
 } from 'fastify-type-provider-zod'
-import { getUserProfile } from './routes/getUserProfileRoutes'
+import { getUserProfile } from './routes/getUserProfileRouter'
+import { authUserPassswordRoutes } from './routes/authUserPasswordRouter'
 
 
 const server = fastify()
@@ -26,8 +28,13 @@ server.register(fastifySwagger, {
     transform: jsonSchemaTransform,
 })
 
+server.register(fastifyJwt, {
+    secret: 'super-secret-key',
+})
+
 server.register(createUserRoutes)
 server.register(getUserProfile)
+server.register(authUserPassswordRoutes)
 
 server.listen({ port: 3333 }, (err, address) => {
     if (err) {
