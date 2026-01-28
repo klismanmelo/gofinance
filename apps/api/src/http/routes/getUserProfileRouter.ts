@@ -1,23 +1,52 @@
 import { FastifyInstance } from "fastify";
 import { prisma } from "../../libs/prisma";
+import { ZodTypeProvider } from "fastify-type-provider-zod";
+import z from "zod";
+import { BadRequestError } from "./_errors/bad-request-error";
+import { auth } from "../middleware/auth";
 
 export async function getUserProfile(app: FastifyInstance) {
-    app.get('/user/profile', {}, async (request, reply) => {
-        // Simulated user profile data
-        const userProfile = prisma.user.findMany(
+    app
+        .withTypeProvider<ZodTypeProvider>()
+        .register(auth)
+        .get(
+            '/profile',
             {
-                select: {
-                    id: true,
-                    name: true,
-                    email: true,
+                schema: {
+                    tags: ['Auth'],
+                    summary: 'Get authenticated user profile',
+                    response: {
+                        200: z.object({
+                            user: z.object({
+                                id: z.string().uuid(),
+                                name: z.string().nullable(),
+                                email: z.string().email(),
+                                avatarUrl: z.string().url().nullable(),
+                            }),
+                        }),
+                    },
                 },
-            }
+            },
+            async (request, reply) => {
+                const userId = await request.getCurrentUserId()
+
+                const user = await prisma.user.findUnique({
+                    select: {
+                        id: true,
+                        name: true,
+                        email: true,
+                        avatarUrl: true,
+                    },
+                    where: {
+                        id: userId,
+                    },
+                })
+
+                if (!user) {
+                    throw new BadRequestError('User not found.')
+                }
+
+                return reply.send({ user })
+            },
         )
-
-        if (!userProfile) {
-            return reply.status(404).send({ message: 'User profile not found' });
-        }
-
-        return reply.send({ message: 'USer finde' });
-    });
 }

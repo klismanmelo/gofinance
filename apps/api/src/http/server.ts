@@ -24,6 +24,7 @@ server.register(fastifySwagger, {
             title: 'GoFinance API',
             version: '1.0.0',
         },
+        servers: []
     },
     transform: jsonSchemaTransform,
 })
