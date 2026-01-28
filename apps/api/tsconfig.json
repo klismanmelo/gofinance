@@ -1,15 +1,14 @@
 {
     "extends": "@gofinance/tsconfig/node.json",
     "include": [
-        "src/**/*",
-        "prisma/seed.ts"
+        "src/**/*"
     ],
     "compilerOptions": {
-        "target": "ES2022",
-        "module": "NodeNext",
-        "moduleResolution": "NodeNext",
+        "module": "ESNext",
+        "moduleResolution": "bundler",
+        "target": "ES2023",
         "strict": true,
         "esModuleInterop": true,
-        "skipLibCheck": true
+        "ignoreDeprecations": "6.0"
     }
 }

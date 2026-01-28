@@ -7,6 +7,7 @@ import {
     validatorCompiler,
     ZodTypeProvider
 } from 'fastify-type-provider-zod'
+import { getUserProfile } from './routes/getUserProfileRoutes'
 
 
 const server = fastify()
@@ -26,6 +27,7 @@ server.register(fastifySwagger, {
 })
 
 server.register(createUserRoutes)
+server.register(getUserProfile)
 
 server.listen({ port: 3333 }, (err, address) => {
     if (err) {
