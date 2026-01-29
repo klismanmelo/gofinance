@@ -5,7 +5,7 @@ import { prisma } from "../../libs/prisma";
 import { compare } from "bcryptjs";
 
 export async function authUserPassswordRoutes(app: FastifyInstance) {
-    app.withTypeProvider<ZodTypeProvider>().post('/auth/password', {
+    app.withTypeProvider<ZodTypeProvider>().post('/session/password', {
         schema: {
             tags: ['Authentication'],
             summary: 'Authenticate a user',

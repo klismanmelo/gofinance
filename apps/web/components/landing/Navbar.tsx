@@ -38,10 +38,10 @@ const Navbar = () => {
                 {/* Auth buttons - Desktop */}
                 <div className="hidden items-center gap-3 md:flex">
                     <Button variant="ghost" asChild>
-                        <Link href="/signin">Sign In</Link>
+                        <Link href="/auth/signin">Sign In</Link>
                     </Button>
                     <Button asChild>
-                        <Link href="/signup">Get Started</Link>
+                        <Link href="/auth/signup">Get Started</Link>
                     </Button>
                 </div>
 
