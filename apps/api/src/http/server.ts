@@ -1,6 +1,5 @@
 import { fastify } from 'fastify'
 import { fastifyJwt } from '@fastify/jwt'
-import { createUserRoutes } from './routes/user/createUserRouter'
 import fastifySwagger from '@fastify/swagger'
 import fastifySaggerUI from '@fastify/swagger-ui'
 import {
@@ -11,7 +10,9 @@ import {
 } from 'fastify-type-provider-zod'
 import { getUserProfile } from './routes/user/getUserProfileRouter'
 import { authUserPassswordRoutes } from './routes/user/authUserPasswordRouter'
-import { createCategory } from './routes/category/createCategory'
+import { createUserRoutes } from './routes/user/createUserRouter'
+import { createCategory } from './routes/category/createCategoryRouter'
+import { getAllCategories } from './routes/category/getAllCategoryRouter'
 
 
 const server = fastify()
@@ -43,6 +44,7 @@ server.register(createUserRoutes)
 server.register(getUserProfile)
 server.register(authUserPassswordRoutes)
 server.register(createCategory)
+server.register(getAllCategories)
 
 server.listen({ port: 3333 }, (err, address) => {
     if (err) {
