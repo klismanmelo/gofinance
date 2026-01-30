@@ -1,15 +1,17 @@
 import { fastify } from 'fastify'
 import { fastifyJwt } from '@fastify/jwt'
-import { createUserRoutes } from './routes/createUserRouter'
+import { createUserRoutes } from './routes/user/createUserRouter'
 import fastifySwagger from '@fastify/swagger'
+import fastifySaggerUI from '@fastify/swagger-ui'
 import {
     jsonSchemaTransform,
     serializerCompiler,
     validatorCompiler,
     ZodTypeProvider
 } from 'fastify-type-provider-zod'
-import { getUserProfile } from './routes/getUserProfileRouter'
-import { authUserPassswordRoutes } from './routes/authUserPasswordRouter'
+import { getUserProfile } from './routes/user/getUserProfileRouter'
+import { authUserPassswordRoutes } from './routes/user/authUserPasswordRouter'
+import { createCategory } from './routes/category/createCategory'
 
 
 const server = fastify()
@@ -29,6 +31,10 @@ server.register(fastifySwagger, {
     transform: jsonSchemaTransform,
 })
 
+server.register(fastifySaggerUI, {
+    routePrefix: '/docs'
+})
+
 server.register(fastifyJwt, {
     secret: 'super-secret-key',
 })
@@ -36,6 +42,7 @@ server.register(fastifyJwt, {
 server.register(createUserRoutes)
 server.register(getUserProfile)
 server.register(authUserPassswordRoutes)
+server.register(createCategory)
 
 server.listen({ port: 3333 }, (err, address) => {
     if (err) {

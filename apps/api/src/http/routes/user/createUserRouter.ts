@@ -2,7 +2,7 @@ import { FastifyInstance } from "fastify";
 import { ZodTypeProvider } from "fastify-type-provider-zod";
 import { hash } from "bcryptjs";
 import z from "zod";
-import { prisma } from "../../libs/prisma";
+import { prisma } from "../../../libs/prisma";
 
 export async function createUserRoutes(app: FastifyInstance) {
     app.withTypeProvider<ZodTypeProvider>().post('/users', {

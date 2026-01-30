@@ -1,9 +1,9 @@
 import { FastifyInstance } from "fastify";
-import { prisma } from "../../libs/prisma";
+import { prisma } from "../../../libs/prisma";
 import { ZodTypeProvider } from "fastify-type-provider-zod";
 import z from "zod";
-import { BadRequestError } from "./_errors/bad-request-error";
-import { auth } from "../middleware/auth";
+import { BadRequestError } from "../_errors/bad-request-error";
+import { auth } from "../../middleware/auth";
 
 export async function getUserProfile(app: FastifyInstance) {
     app
@@ -13,7 +13,7 @@ export async function getUserProfile(app: FastifyInstance) {
             '/profile',
             {
                 schema: {
-                    tags: ['Auth'],
+                    tags: ['Authentication'],
                     summary: 'Get authenticated user profile',
                     response: {
                         200: z.object({

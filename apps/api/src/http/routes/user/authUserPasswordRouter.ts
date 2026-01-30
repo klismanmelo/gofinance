@@ -1,7 +1,7 @@
 import { FastifyInstance } from "fastify";
 import { ZodTypeProvider } from "fastify-type-provider-zod";
 import z from "zod";
-import { prisma } from "../../libs/prisma";
+import { prisma } from "../../../libs/prisma";
 import { compare } from "bcryptjs";
 
 export async function authUserPassswordRoutes(app: FastifyInstance) {
