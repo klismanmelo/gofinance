@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { signOut } from "./signout";
 import { Button } from "@/components/ui/button";
 import { CreateCategoryModal } from "@/components/dashboard/modalCreateCategory";
+import { CreateTransactionModal } from "@/components/dashboard/modalCreateTransaction";
 
 export default async function Dashboard() {
     const auth = await isAuthenticated();
@@ -29,6 +30,7 @@ export default async function Dashboard() {
             <div className="flex items-center justify-between">
 
                 <CreateCategoryModal />
+                <CreateTransactionModal />
             </div>
 
             <p className="text-muted-foreground">

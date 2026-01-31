@@ -8,7 +8,7 @@ import {
     DialogTitle,
 } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
-import { createCategoryAction } from "@/app/dashboard/action"
+import { createCategoryAction } from "@/app/dashboard/actions/createCategoryAction"
 import { Loader2 } from "lucide-react"
 
 
