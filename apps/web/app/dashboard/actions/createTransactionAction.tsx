@@ -1,17 +1,20 @@
 "use server"
 
 import { createTransactionApi } from "@/http/create-transaction"
+import { getAllCategory } from "@/http/getAllCategory"
 import z from "zod"
 
 
-const categorySchema = z.object({
-    name: z.string().min(1),
-    color: z.string().optional(),
-    icon: z.string().optional(),
+const transactionSchema = z.object({
+    type: z.enum(["income", "expense"]),
+    amount: z.coerce.number().positive(),
+    description: z.string().optional(),
+    category: z.string().uuid().optional(),
 })
 
+
 export async function createTransactionAction(formData: FormData) {
-    const parsed = categorySchema.safeParse(
+    const parsed = transactionSchema.safeParse(
         Object.fromEntries(formData)
     )
 
@@ -22,18 +25,10 @@ export async function createTransactionAction(formData: FormData) {
         }
     }
 
-    const { name, color, icon } = parsed.data
-
-    console.log('Aqui vai. ', name)
 
     try {
-        await createTransactionApi({ name, color, icon })
-
-        console.log('deu certo')
-        return {
-            success: true,
-            message: "Categoria criada com sucesso",
-        }
+        const result = await getAllCategory()
+        console.log(result)
     } catch (error) {
         return {
             success: false,

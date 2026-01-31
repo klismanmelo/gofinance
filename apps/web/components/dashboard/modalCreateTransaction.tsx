@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useTransition } from "react"
+import { useEffect, useState, useTransition } from "react"
 import {
     Dialog,
     DialogContent,
@@ -11,29 +11,44 @@ import { Button } from "@/components/ui/button"
 import { createTransactionAction } from "@/app/dashboard/actions/createTransactionAction"
 import { Loader2 } from "lucide-react"
 import { Label } from "../ui/label"
+import { getAllCategory } from "@/http/getAllCategory"
+
+export interface Category {
+    id: string
+    name: string
+    color?: string
+    icon?: string
+    createdAt: string
+}
 
 
 export function CreateTransactionModal() {
     const [open, setOpen] = useState(false)
     const [isPending, startTransition] = useTransition()
 
+    const [categories, setCategories] = useState<Category[]>([])
+
+    useEffect(() => {
+        getAllCategory().then(setCategories)
+    }, [])
+
+
 
     function handleCreateTransaction(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault()
-        isPending
-        const formData = new FormData(event.currentTarget)
 
+        const formData = new FormData(event.currentTarget)
 
         startTransition(async () => {
             const result = await createTransactionAction(formData)
             console.log(result)
-            if (result.success) {
+
+            if (result?.success) {
                 setOpen(false)
-            } else {
-                alert("Aalum erro inesperado ocorreu")
             }
-        });
+        })
     }
+
 
     return (
         <>
@@ -89,10 +104,13 @@ export function CreateTransactionModal() {
                             <select
                                 className="w-full border rounded px-3 py-2"
                                 name="category"
-                                required
                             >
                                 <option value="">Select category</option>
-                                {/* Adicione suas categorias aqui */}
+                                {categories.map((category) => (
+                                    <option key={category.id} value={category.id}>
+                                        {category.name}
+                                    </option>
+                                ))}
                             </select>
                         </div>
 
