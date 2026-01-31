@@ -24,12 +24,8 @@ export async function createCategoryAction(formData: FormData) {
 
     const { name, color, icon } = parsed.data
 
-    console.log('Aqui vai. ', name)
-
     try {
         await createCategoryApi({ name, color, icon })
-
-        console.log('deu certo')
         return {
             success: true,
             message: "Categoria criada com sucesso",

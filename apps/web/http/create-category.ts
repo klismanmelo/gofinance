@@ -15,9 +15,6 @@ export async function createCategoryApi({
     const cookieStore = await cookies()
     const token = cookieStore.get("token_gofinance")?.value
 
-    console.log("Payload:", { name, color, icon })
-    console.log("Token:", token)
-
     if (!token) {
         throw new Error("Token não encontrado")
     }
@@ -34,11 +31,8 @@ export async function createCategoryApi({
             },
         })
 
-        console.log("Status:", response.status)
 
         const result = await response.json()
-        console.log("Result:", result)
-
         return result
     } catch (error: any) {
         console.error("❌ Erro na API:", error)

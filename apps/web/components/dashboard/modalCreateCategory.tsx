@@ -25,7 +25,6 @@ export function CreateCategoryModal() {
 
         startTransition(async () => {
             const result = await createCategoryAction(formData)
-            console.log(result)
             if (result.success) {
                 setOpen(false)
             } else {

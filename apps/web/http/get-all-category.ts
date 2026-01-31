@@ -26,10 +26,7 @@ export async function getAllCategory(): Promise<Category[]> {
             },
         })
 
-        console.log("Status:", response.status)
-
         const result = await response.json<Category[]>()
-        console.log("Result:", result)
 
         return result
     } catch (error: any) {

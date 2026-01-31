@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button"
 import { createTransactionAction } from "@/app/dashboard/actions/createTransactionAction"
 import { Loader2 } from "lucide-react"
 import { Label } from "../ui/label"
-import { getAllCategory } from "@/http/getAllCategory"
+import { getAllCategory } from "@/http/get-all-category"
 
 interface Category {
     id: string
