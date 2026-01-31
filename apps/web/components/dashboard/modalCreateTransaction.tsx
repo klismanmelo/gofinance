@@ -13,7 +13,7 @@ import { Loader2 } from "lucide-react"
 import { Label } from "../ui/label"
 import { getAllCategory } from "@/http/getAllCategory"
 
-export interface Category {
+interface Category {
     id: string
     name: string
     color?: string
@@ -21,6 +21,14 @@ export interface Category {
     createdAt: string
 }
 
+interface CreateTransactionPayload {
+    title: string
+    description?: string
+    amount: number
+    type: "INCOME" | "EXPENSE"
+    date: string
+    categoryId?: string
+}
 
 export function CreateTransactionModal() {
     const [open, setOpen] = useState(false)
@@ -39,24 +47,31 @@ export function CreateTransactionModal() {
 
         const formData = new FormData(event.currentTarget)
 
+        const descriptionValue = formData.get("description")
+        const categoryIdValue = formData.get("categoryId")
+        const amount = Number(formData.get("amount"))
+
+        if (Number.isNaN(amount)) return
+
         const data = {
-            type: formData.get('type'),
-            amout: formData.get('amout'),
-            description: formData.get('description'),
-            category: formData.get('category'),
+            title: formData.get("title") as string,
+            description: descriptionValue ? String(descriptionValue) : undefined,
+            amount,
+            type: formData.get("type") as "INCOME" | "EXPENSE",
+            date: formData.get("date") as string,
+            categoryId:
+                typeof categoryIdValue === "string" && categoryIdValue.length > 0
+                    ? categoryIdValue
+                    : undefined,
         }
 
-        console.log(data)
-
-        /*startTransition(async () => {
-            const result = await createTransactionAction(formData)
-            console.log(result)
+        startTransition(async () => {
+            const result = await createTransactionAction(data)
 
             if (result?.success) {
                 setOpen(false)
             }
         })
-            */
     }
 
 
@@ -73,6 +88,18 @@ export function CreateTransactionModal() {
                     </DialogHeader>
 
                     <form onSubmit={handleCreateTransaction} className="space-y-4">
+
+                        <div>
+                            <Label>Title</Label>
+                            <input
+                                type="text"
+                                name="title"
+                                className="w-full border rounded px-3 py-2"
+                                placeholder="Ex: Almoço no restaurante"
+                                required
+                            />
+                        </div>
+
                         <div className="grid grid-cols-2 gap-4">
                             <div>
                                 <Label>Type</Label>
@@ -81,8 +108,8 @@ export function CreateTransactionModal() {
                                     name="type"
                                     required
                                 >
-                                    <option value="expense">Expense</option>
-                                    <option value="income">Income</option>
+                                    <option value="EXPENSE">Expense</option>
+                                    <option value="INCOME">Income</option>
                                 </select>
                             </div>
 
@@ -91,21 +118,31 @@ export function CreateTransactionModal() {
                                 <input
                                     type="number"
                                     step="0.01"
+                                    name="amount"
                                     className="w-full border rounded px-3 py-2"
                                     placeholder="0.00"
-                                    name="amount"
                                     required
                                 />
                             </div>
                         </div>
 
                         <div>
+                            <Label>Date</Label>
+                            <input
+                                type="date"
+                                name="date"
+                                className="w-full border rounded px-3 py-2"
+                                required
+                            />
+                        </div>
+
+                        <div>
                             <Label>Description</Label>
                             <input
                                 type="text"
-                                className="w-full border rounded px-3 py-2"
-                                placeholder="e.g. Grocery Shopping"
                                 name="description"
+                                className="w-full border rounded px-3 py-2"
+                                placeholder="Opcional"
                             />
                         </div>
 
@@ -113,11 +150,11 @@ export function CreateTransactionModal() {
                             <Label>Category</Label>
                             <select
                                 className="w-full border rounded px-3 py-2"
-                                name="category"
+                                name="categoryId"
                             >
                                 <option value="">Select category</option>
                                 {categories.map((category) => (
-                                    <option key={category.id} value={category.name}>
+                                    <option key={category.id} value={category.id}>
                                         {category.name}
                                     </option>
                                 ))}
@@ -128,7 +165,9 @@ export function CreateTransactionModal() {
                             {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                             {isPending ? "Salvando..." : "Save Transaction"}
                         </Button>
+
                     </form>
+
                 </DialogContent>
             </Dialog>
         </>
