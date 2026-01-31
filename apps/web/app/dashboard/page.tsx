@@ -4,6 +4,7 @@ import { signOut } from "./signout";
 import { Button } from "@/components/ui/button";
 import { CreateCategoryModal } from "@/components/dashboard/modalCreateCategory";
 import { CreateTransactionModal } from "@/components/dashboard/modalCreateTransaction";
+import { TransactionsList } from "@/components/dashboard/listAllTransactions";
 
 export default async function Dashboard() {
     const auth = await isAuthenticated();
@@ -36,6 +37,8 @@ export default async function Dashboard() {
             <p className="text-muted-foreground">
                 Here you can manage your finances and view your recent activities.
             </p>
+
+            <TransactionsList />
         </div>
     );
 }

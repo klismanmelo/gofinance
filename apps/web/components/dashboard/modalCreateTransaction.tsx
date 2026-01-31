@@ -21,15 +21,6 @@ interface Category {
     createdAt: string
 }
 
-interface CreateTransactionPayload {
-    title: string
-    description?: string
-    amount: number
-    type: "INCOME" | "EXPENSE"
-    date: string
-    categoryId?: string
-}
-
 export function CreateTransactionModal() {
     const [open, setOpen] = useState(false)
     const [isPending, startTransition] = useTransition()
