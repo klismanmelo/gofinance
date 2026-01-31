@@ -39,7 +39,16 @@ export function CreateTransactionModal() {
 
         const formData = new FormData(event.currentTarget)
 
-        startTransition(async () => {
+        const data = {
+            type: formData.get('type'),
+            amout: formData.get('amout'),
+            description: formData.get('description'),
+            category: formData.get('category'),
+        }
+
+        console.log(data)
+
+        /*startTransition(async () => {
             const result = await createTransactionAction(formData)
             console.log(result)
 
@@ -47,6 +56,7 @@ export function CreateTransactionModal() {
                 setOpen(false)
             }
         })
+            */
     }
 
 
@@ -107,7 +117,7 @@ export function CreateTransactionModal() {
                             >
                                 <option value="">Select category</option>
                                 {categories.map((category) => (
-                                    <option key={category.id} value={category.id}>
+                                    <option key={category.id} value={category.name}>
                                         {category.name}
                                     </option>
                                 ))}

@@ -13,6 +13,7 @@ import { authUserPassswordRoutes } from './routes/user/authUserPasswordRouter'
 import { createUserRoutes } from './routes/user/createUserRouter'
 import { createCategory } from './routes/category/createCategoryRouter'
 import { getAllCategories } from './routes/category/getAllCategoryRouter'
+import { createTransaction } from './routes/transaction/createTransactionRouter'
 
 
 const server = fastify()
@@ -45,6 +46,7 @@ server.register(getUserProfile)
 server.register(authUserPassswordRoutes)
 server.register(createCategory)
 server.register(getAllCategories)
+server.register(createTransaction)
 
 server.listen({ port: 3333 }, (err, address) => {
     if (err) {
