@@ -40,7 +40,7 @@ export function CreateCategoryModal() {
             </Button>
 
             <Dialog open={open} onOpenChange={setOpen}>
-                <DialogContent>
+                <DialogContent aria-describedby={undefined}>
                     <DialogHeader>
                         <DialogTitle>Criar categoria</DialogTitle>
                     </DialogHeader>

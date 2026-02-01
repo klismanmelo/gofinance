@@ -73,7 +73,7 @@ export function CreateTransactionModal() {
             </Button>
 
             <Dialog open={open} onOpenChange={setOpen}>
-                <DialogContent>
+                <DialogContent aria-describedby={undefined}>
                     <DialogHeader>
                         <DialogTitle>Criar Transacao</DialogTitle>
                     </DialogHeader>
