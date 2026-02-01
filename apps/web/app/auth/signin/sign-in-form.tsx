@@ -20,11 +20,17 @@ export default function SignInForm() {
 
         const formData = new FormData(event.currentTarget);
 
+        const deviceType =
+            window.innerWidth < 758 ? 'mobile' : 'desktop'
+
         startTransition(async () => {
             const response = await signInPasswordForm(formData);
 
-            if (response.success) {
+            if (response.success && deviceType === 'desktop') {
                 router.replace("/dashboard");
+            }
+            if (response.success && deviceType === 'mobile') {
+                router.replace("/chatMobile");
             }
         });
     }
