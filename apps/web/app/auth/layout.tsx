@@ -1,15 +1,26 @@
 import { isAuthenticated } from "./auth";
-import { redirect } from 'next/navigation'
+import { redirect } from "next/navigation";
+import { headers } from "next/headers";
 
 export default async function AuthLayout({
     children,
-}: Readonly<{
+}: {
     children: React.ReactNode;
-}>) {
-    if (await isAuthenticated()) {
-        redirect('/dashboard');
+}) {
+    const auth = await isAuthenticated();
+
+    const headersList = await headers();
+    const userAgent = headersList.get("user-agent") ?? "";
+
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(userAgent);
+
+    if (auth && isMobile) {
+        redirect("/chatMobile");
     }
-    return (
-        <div>{children}</div>
-    );
+
+    if (auth && !isMobile) {
+        redirect("/dashboard");
+    }
+
+    return <>{children}</>;
 }

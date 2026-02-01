@@ -34,13 +34,13 @@ const HeroSection = () => {
                     {/* CTA Buttons */}
                     <div className="flex flex-col items-center justify-center gap-4 sm:flex-row animate-fade-in" style={{ animationDelay: "0.3s" }}>
                         <Button className="xl" asChild>
-                            <Link href="/signup">
+                            <Link href="/auth/signup">
                                 Get Started Free
                                 <ArrowRight className="ml-2 h-5 w-5" />
                             </Link>
                         </Button>
                         <Button variant="outline" className="xl" asChild>
-                            <Link href="/signin">
+                            <Link href="/auth/signin">
                                 Sign In
                             </Link>
                         </Button>

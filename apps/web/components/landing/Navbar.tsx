@@ -71,7 +71,7 @@ const Navbar = () => {
                             Home
                         </Link>
                         <Link
-                            href="/dashboard"
+                            href="/chatMobile"
                             className="text-sm font-medium text-foreground"
                             onClick={() => setMobileMenuOpen(false)}
                         >
@@ -80,12 +80,12 @@ const Navbar = () => {
                         <hr className="border-border" />
                         <div className="flex flex-col gap-2">
                             <Button variant="outline" asChild className="w-full">
-                                <Link href="/signin" onClick={() => setMobileMenuOpen(false)}>
+                                <Link href="/auth/signin" onClick={() => setMobileMenuOpen(false)}>
                                     Sign In
                                 </Link>
                             </Button>
                             <Button asChild className="w-full">
-                                <Link href="/signup" onClick={() => setMobileMenuOpen(false)}>
+                                <Link href="/auth/signup" onClick={() => setMobileMenuOpen(false)}>
                                     Get Started
                                 </Link>
                             </Button>
