@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { CreateCategoryModal } from "@/components/dashboard/modalCreateCategory";
 import { CreateTransactionModal } from "@/components/dashboard/modalCreateTransaction";
 import { TransactionsList } from "@/components/dashboard/listAllTransactions";
+import { ChatSidebar } from "@/components/dashboard/chatSidebat";
 
 export default async function Dashboard() {
     const auth = await isAuthenticated();
@@ -29,7 +30,7 @@ export default async function Dashboard() {
 
             </div>
             <div className="flex items-center justify-between">
-
+                <ChatSidebar />
                 <CreateCategoryModal />
                 <CreateTransactionModal />
             </div>

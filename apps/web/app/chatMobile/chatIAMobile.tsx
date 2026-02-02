@@ -91,9 +91,9 @@ export default function ChatIAMobile() {
 
 
     return (
-        <div className="h-screen bg-zinc-950 text-zinc-100">
+        <div className="h-full flex flex-col min-h-0 bg-zinc-950 text-zinc-100">
             {/* Header */}
-            <header className="fixed top-0 left-0 right-0 z-10 border-b border-zinc-800 bg-zinc-950 px-5 py-4">
+            <header className="border-b border-zinc-800 bg-zinc-950 px-5 py-4">
                 <div className="flex items-center justify-between">
                     <div>
                         <h1 className="text-lg font-semibold">Oráculo</h1>
@@ -101,17 +101,11 @@ export default function ChatIAMobile() {
                             IA reflexiva e filosófica
                         </p>
                     </div>
-
-                    <form action={signOut}>
-                        <Button variant="destructive" size="sm">
-                            Sign out
-                        </Button>
-                    </form>
                 </div>
             </header>
 
             {/* Chat */}
-            <main className="pt-20 pb-24 h-full overflow-y-auto px-6 space-y-6">
+            <main className="flex-1 min-h-0 overflow-y-auto px-6 py-6 space-y-6">
                 {messages.map((message) => {
                     if (message.role === "user") {
                         return (
@@ -156,7 +150,7 @@ export default function ChatIAMobile() {
             </main>
 
             {/* Input */}
-            <footer className="fixed bottom-0 left-0 right-0 border-t border-zinc-800 bg-zinc-950 px-6 py-4">
+            <footer className="border-t border-zinc-800 bg-zinc-950 px-6 py-4">
                 <form className="flex items-center gap-3" onSubmit={talkIA}>
                     <input
                         type="text"

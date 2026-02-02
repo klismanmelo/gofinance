@@ -1,8 +1,10 @@
 import { isAuthenticated } from "../auth/auth";
 import { redirect } from "next/navigation";
 import ChatIAMobile from "./chatIAMobile";
+import { Button } from "@/components/ui/button";
+import { signOut } from "../dashboard/signout";
 
-export default async function Dashboard() {
+export default async function ChatMobile() {
     const auth = await isAuthenticated()
 
     if (!auth) {
@@ -11,9 +13,13 @@ export default async function Dashboard() {
 
 
     return (
-        <div>
+        <div >
+            <form action={signOut}>
+                <Button variant="destructive" size="sm">
+                    Sign out
+                </Button>
+            </form>
             <ChatIAMobile />
-
         </div>
     );
 }
