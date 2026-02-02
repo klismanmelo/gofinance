@@ -1,6 +1,7 @@
 "use server"
 
 import { talkWithIAService } from "@/http/chat-ia"
+import { resolveCategory } from "@/http/services/category-service"
 import { ParsedTransactionSchema } from "@/schemas/parsed-transaction"
 import z from "zod"
 
@@ -9,6 +10,7 @@ const ChatFormSchema = z.object({
 })
 
 export async function chatWithIA(formData: FormData) {
+    // 1️⃣ valida input
     const parsedForm = ChatFormSchema.safeParse(
         Object.fromEntries(formData)
     )
@@ -23,15 +25,21 @@ export async function chatWithIA(formData: FormData) {
     const { message } = parsedForm.data
 
     try {
+        // 2️⃣ chama IA (UMA VEZ)
         const rawResponse = await talkWithIAService(message)
 
-        const jsonResponse = JSON.parse(rawResponse)
+        // 3️⃣ parse JSON da IA
+        const aiJson = JSON.parse(rawResponse)
 
+        // 4️⃣ valida estrutura da IA
         const parsedTransaction =
-            ParsedTransactionSchema.safeParse(jsonResponse)
+            ParsedTransactionSchema.safeParse(aiJson)
 
         if (!parsedTransaction.success) {
-            console.error(parsedTransaction.error.format())
+            console.error(
+                "IA schema error:",
+                parsedTransaction.error.format()
+            )
 
             return {
                 success: false,
@@ -39,12 +47,22 @@ export async function chatWithIA(formData: FormData) {
             }
         }
 
+        // 5️⃣ resolve categoria no backend
+        const categoryResult = await resolveCategory(
+            parsedTransaction.data.category
+        )
+
+        // 6️⃣ resposta enriquecida
         return {
             success: true,
-            data: parsedTransaction.data,
+            data: {
+                ...parsedTransaction.data,
+                category_exists: categoryResult.exists,
+                existing_category: categoryResult.category,
+            },
         }
     } catch (err) {
-        console.error(err)
+        console.error("CHAT IA ERROR:", err)
 
         return {
             success: false,

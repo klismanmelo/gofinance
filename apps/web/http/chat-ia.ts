@@ -20,21 +20,21 @@ Regras importantes:
 - Se disser "semana passada", calcule corretamente.
 
 Sua tarefa:
-1. Analisar a mensagem do usuário.
-2. Identificar se é:
-   - gasto (EXPENSE)
-   - receita (INCOME)
-3. Extrair:
-   - valor (number)
-   - data (YYYY-MM-DD; se não houver, use hoje)
-   - categoria provável
-   - descrição curta
-4. NÃO execute nenhuma ação automaticamente.
-5. NÃO salve nada.
-6. Responda SOMENTE em JSON válido.
-7. Sempre peça confirmação ao usuário.
+1. Identificar se é gasto (EXPENSE) ou receita (INCOME)
+2. Extrair valor, data, descrição
+3. Identificar a categoria mencionada pelo usuário
 
-Formato obrigatório da resposta:
+Sobre categorias:
+- Use categorias comuns (ex: Alimentação, Transporte, Lazer, Salário)
+- Se a categoria parecer específica ou incomum, marque como sugestão de nova categoria
+
+Regras:
+- NÃO execute ações
+- NÃO salve dados
+- NÃO invente categorias complexas
+- Responda SOMENTE em JSON válido
+
+Formato obrigatório:
 {
   "type": "EXPENSE | INCOME",
   "amount": number,
@@ -42,6 +42,8 @@ Formato obrigatório da resposta:
   "category": string,
   "description": string,
   "confidence": "high | medium | low",
+  "category_confidence": "high | medium | low",
+  "suggest_new_category": boolean,
   "ask_confirmation": true
 }
       `.trim(),
