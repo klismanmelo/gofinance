@@ -4,6 +4,7 @@ import { ZodTypeProvider } from "fastify-type-provider-zod";
 import z from 'zod'
 import { BadRequestError } from "../_errors/bad-request-error";
 import { prisma } from "../../../libs/prisma";
+import { getUserTransactions } from "@/src/http/services/transaction-service"
 
 export async function getAllTrnsaction(app: FastifyInstance) {
     app
@@ -43,6 +44,8 @@ export async function getAllTrnsaction(app: FastifyInstance) {
                     date: 'asc'
                 }
             })
+
+            const transaction = getUserTransactions({ userId })
 
             const formattedTransactions = transactions.map(transaction => ({
                 id: transaction.id,

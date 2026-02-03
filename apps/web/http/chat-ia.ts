@@ -1,5 +1,6 @@
 import { openai } from "../lib/openia"
 import { ChatMessage } from "../types/chat"
+import { financialAssistantPrompt } from "./prompts/prompts"
 
 export async function talkWithIAService(
     content: string,
@@ -9,44 +10,7 @@ export async function talkWithIAService(
     const messages: ChatMessage[] = [
         {
             role: "system",
-            content: `
-Você é um assistente financeiro pessoal.
-Data atual: ${today}
-
-Regras importantes:
-- Se o usuário não informar uma data explícita,
-  use SEMPRE a data atual acima.
-- Se o usuário disser "ontem", use (data atual - 1 dia).
-- Se disser "semana passada", calcule corretamente.
-
-Sua tarefa:
-1. Identificar se é gasto (EXPENSE) ou receita (INCOME)
-2. Extrair valor, data, descrição
-3. Identificar a categoria mencionada pelo usuário
-
-Sobre categorias:
-- Use categorias comuns (ex: Alimentação, Transporte, Lazer, Salário)
-- Se a categoria parecer específica ou incomum, marque como sugestão de nova categoria
-
-Regras:
-- NÃO execute ações
-- NÃO salve dados
-- NÃO invente categorias complexas
-- Responda SOMENTE em JSON válido
-
-Formato obrigatório:
-{
-  "type": "EXPENSE | INCOME",
-  "amount": number,
-  "date": "YYYY-MM-DD",
-  "category": string,
-  "description": string,
-  "confidence": "high | medium | low",
-  "category_confidence": "high | medium | low",
-  "suggest_new_category": boolean,
-  "ask_confirmation": true
-}
-      `.trim(),
+            content: financialAssistantPrompt(today)
         },
         ...history,
         {
@@ -56,7 +20,7 @@ Formato obrigatório:
     ]
 
     const completion = await openai.chat.completions.create({
-        model: "gpt-4o-mini",
+        model: "gpt-3.5-turbo",
         messages,
         temperature: 0,
     })

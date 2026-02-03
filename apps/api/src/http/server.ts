@@ -15,6 +15,7 @@ import { createCategory } from './routes/category/createCategoryRouter'
 import { getAllCategories } from './routes/category/getAllCategoryRouter'
 import { createTransaction } from './routes/transaction/createTransactionRouter'
 import { getAllTrnsaction } from './routes/transaction/getAllTransactionRouter'
+import { getTransactionAnalytics } from './routes/transaction/getTransactionAnaytics'
 
 
 const server = fastify()
@@ -49,6 +50,7 @@ server.register(createCategory)
 server.register(getAllCategories)
 server.register(createTransaction)
 server.register(getAllTrnsaction)
+server.register(getTransactionAnalytics)
 
 server.listen({ port: 3333 }, (err, address) => {
     if (err) {

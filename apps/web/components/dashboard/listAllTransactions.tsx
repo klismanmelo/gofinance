@@ -1,6 +1,7 @@
 "use client"
 
 import { getAllTransaction } from "@/http/get-all-trasaction"
+import { getTransactionAnalysis } from "@/http/get-transaction-analytic"
 import { useCallback, useEffect, useState } from "react"
 
 interface Transaction {
@@ -13,8 +14,23 @@ interface Transaction {
     categoryId?: string
 }
 
+export type Period = "7d" | "30d" | "month"
+
+export interface TransactionAnalytics {
+    period: Period
+    total_expense: number
+    categories: {
+        categoryId: string
+        total: number
+        percentage: number
+    }[]
+}
+
 export function TransactionsList() {
     const [transactions, setTransactions] = useState<Transaction[]>([])
+    const [transactionsAnalytics, setTransactionsAnalytics] =
+        useState<TransactionAnalytics | null>(null)
+
     const [loading, setLoading] = useState(true)
 
     const loadTransactions = useCallback(async () => {
@@ -24,9 +40,19 @@ export function TransactionsList() {
         setLoading(false)
     }, [])
 
+    const loadTransactionsAnalytics = useCallback(async () => {
+        const transactionAnalytics = await getTransactionAnalysis("30d")
+        setTransactionsAnalytics(transactionAnalytics)
+        console.log(transactionAnalytics)
+    }, [])
+
     useEffect(() => {
-        loadTransactions()
-    }, [loadTransactions])
+        Promise.all([
+            loadTransactions(),
+            loadTransactionsAnalytics(),
+        ])
+    }, [loadTransactions, loadTransactionsAnalytics])
+
 
     return (
         <ul className="space-y-2">
